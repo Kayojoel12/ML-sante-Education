@@ -1,0 +1,87 @@
+{
+  "dataset": "Pima Indians Diabetes (data/diabetes.csv, 768 x 9)",
+  "target": "Outcome",
+  "positive_class": 1,
+  "positive_class_meaning": "Outcome = 1 (diabète selon l'étiquette historique du jeu)",
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "input": "données brutes : le pipeline applique lui-même 0 -> NaN, imputation médiane (et standardisation pour LR)",
+  "zero_as_missing": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "score": "predict_proba(X)[:, 1] = score du modèle pour la classe 1 (pas une probabilité clinique)",
+  "threshold": 0.5,
+  "split": {
+    "test_size": 0.2,
+    "stratify": true,
+    "random_state": 42,
+    "indices_file": "results/diabetes/split_indices.csv"
+  },
+  "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "selection_metric": "roc_auc (moyenne CV sur le train)",
+  "requires": "src/preprocessing.py importable (dossier racine du projet dans sys.path)",
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0"
+  },
+  "models": {
+    "D-LR": {
+      "file": "models/D-LR.joblib",
+      "params": {
+        "clf__C": 0.1,
+        "clf__class_weight": "balanced"
+      },
+      "cv_roc_auc": 0.845,
+      "test": {
+        "accuracy": 0.7078,
+        "précision": 0.5714,
+        "rappel": 0.6667,
+        "F1": 0.6154,
+        "spécificité": 0.73,
+        "ROC-AUC": 0.8104,
+        "VP": 36,
+        "VN": 73,
+        "FP": 27,
+        "FN": 18
+      }
+    },
+    "D-RF": {
+      "file": "models/D-RF.joblib",
+      "params": {
+        "clf__class_weight": "balanced",
+        "clf__max_depth": 4,
+        "clf__max_features": 0.5,
+        "clf__min_samples_leaf": 1
+      },
+      "cv_roc_auc": 0.8413,
+      "test": {
+        "accuracy": 0.7597,
+        "précision": 0.6232,
+        "rappel": 0.7963,
+        "F1": 0.6992,
+        "spécificité": 0.74,
+        "ROC-AUC": 0.818,
+        "VP": 43,
+        "VN": 74,
+        "FP": 26,
+        "FN": 11
+      }
+    }
+  }
+}
